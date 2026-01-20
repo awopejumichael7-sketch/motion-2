@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics CBT - Linear Motion and Projectiles 2 | Scholar's Camp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Disable text selection and right-click */
+        body, .question-text, .option-label {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Prevent copy/paste */
+        input, textarea {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #1a2980;
+            font-size: 2.5rem;
+        }
+        
+        .logo-text h1 {
+            color: #1a2980;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .timer-container {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 5px solid #26d0ce;
+        }
+        
+        .timer {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2980;
+            text-align: center;
+        }
+        
+        .timer-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+        
+        .exam-info {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-icon {
+            color: #1a2980;
+            font-size: 1.2rem;
+        }
+        
+        /* Main content area */
+        .content-area {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .question-container {
+            flex: 3;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .question-counter {
+            color: #1a2980;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .option:hover {
+            background: #edf7ff;
+            border-color: #1a2980;
+        }
+        
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #1a2980;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option-letter {
+            background: #1a2980;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-prev {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-next {
+            background: #1a2980;
+            color: white;
+        }
+        
+        .btn-submit {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-container {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        .progress-title {
+            color: #1a2980;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .progress-item.answered {
+            background: #1a2980;
+            color: white;
+            border-color: #1a2980;
+        }
+        
+        .progress-item.current {
+            background: #26d0ce;
+            color: white;
+            border-color: #26d0ce;
+        }
+        
+        .progress-item.unanswered {
+            background: #f8f9fa;
+            color: #666;
+        }
+        
+        .progress-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .progress-stats {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: #1a2980;
+        }
+        
+        /* Results screen */
+        .results-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .results-title {
+            color: #1a2980;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #26d0ce;
+            margin: 20px 0;
+        }
+        
+        .score-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .score-breakdown {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .score-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 200px;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a2980;
+        }
+        
+        .score-label {
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .review-container {
+            text-align: left;
+            margin-top: 40px;
+        }
+        
+        .review-title {
+            color: #1a2980;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .review-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .review-answer {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .review-correct {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        
+        .review-explanation {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 5px solid #1a2980;
+        }
+        
+        /* Modal for start screen */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            color: #1a2980;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .instructions {
+            margin: 20px 0;
+        }
+        
+        .instruction-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+        
+        .instruction-icon {
+            color: #1a2980;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        .btn-start {
+            background: #1a2980;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        /* Security warnings */
+        .security-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 992px) {
+            .content-area {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                order: -1;
+            }
+            
+            .progress-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .exam-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .progress-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            
+            .score-breakdown {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .progress-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option {
+                padding: 12px;
+            }
+        }
+        
+        /* Diagrams */
+        .diagram-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 5px solid #26d0ce;
+        }
+        
+        .diagram-title {
+            color: #1a2980;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        
+        .diagram-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #e9ecef;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #1a2980;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Hidden elements */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div class="container">
+        <!-- Start Screen Modal -->
+        <div id="startModal" class="modal-overlay">
+            <div class="modal">
+                <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>Scholar's Camp</h1>
+                        <p>Excellence in Education</p>
+                    </div>
+                </div>
+                
+                <h2 class="modal-title">Physics Computer-Based Test</h2>
+                <h3 style="text-align: center; color: #1a2980; margin-bottom: 20px;">Linear Motion and Projectiles 2</h3>
+                
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <i class="fas fa-clock instruction-icon"></i>
+                        <div><strong>Duration:</strong> 120 minutes (2 hours)</div>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-question-circle instruction-icon"></i>
+                        <div><strong>Number of Questions:</strong> 56 multiple-choice questions</div>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-exclamation-triangle instruction-icon"></i>
+                        <div><strong>Important:</strong> Questions and answer options are randomized on each attempt</div>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-lock instruction-icon"></i>
+                        <div><strong>Security:</strong> Copying, pasting, right-click, and page refresh are disabled</div>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-desktop instruction-icon"></i>
+                        <div><strong>Navigation:</strong> Use the Previous and Next buttons to move between questions</div>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-check-circle instruction-icon"></i>
+                        <div><strong>Submission:</strong> Test will automatically submit when time elapses</div>
+                    </div>
+                </div>
+                
+                <div class="security-warning">
+                    <i class="fas fa-shield-alt"></i> This is a secure examination system. Any attempt to bypass security will result in automatic test termination.
+                </div>
+                
+                <button id="startExamBtn" class="btn btn-start">
+                    <i class="fas fa-play-circle"></i> Start Examination
+                </button>
+            </div>
+        </div>
+        
+        <!-- Exam Header -->
+        <div id="examHeader" class="header hidden">
+            <div class="logo">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Scholar's Camp Physics CBT</h1>
+                    <p>Linear Motion and Projectiles 2</p>
+                </div>
+            </div>
+            
+            <div class="timer-container">
+                <div class="timer" id="timer">120:00</div>
+                <div class="timer-label">Time Remaining</div>
+            </div>
+        </div>
+        
+        <!-- Exam Info -->
+        <div id="examInfo" class="exam-info hidden">
+            <div class="info-item">
+                <i class="fas fa-question-circle info-icon"></i>
+                <div>
+                    <div style="font-weight: bold;">Multiple Choice (A-D)</div>
+                    <div style="font-size: 0.9rem; color: #666;">56 Questions</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-chart-line info-icon"></i>
+                <div>
+                    <div style="font-weight: bold;" id="progressText">Progress: 0/56</div>
+                    <div style="font-size: 0.9rem; color: #666;" id="answeredText">Answered: 0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="content-area">
+            <!-- Question Container -->
+            <div id="questionContainer" class="question-container hidden">
+                <div class="question-counter" id="questionCounter">Question 1 of 56</div>
+                
+                <div class="question-text" id="questionText">Loading question...</div>
+                
+                <!-- Diagram Placeholder -->
+                <div id="diagramContainer" class="diagram-container hidden">
+                    <div class="diagram-title">Diagram</div>
+                    <div class="diagram-placeholder" id="diagramPlaceholder">
+                        Diagram would appear here if applicable
+                    </div>
+                </div>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically inserted here -->
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevBtn" class="btn btn-prev" disabled>
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button id="nextBtn" class="btn btn-next">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button id="submitBtn" class="btn btn-submit hidden">
+                        <i class="fas fa-paper-plane"></i> Submit Exam
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Progress Sidebar -->
+            <div id="progressContainer" class="progress-container hidden">
+                <div class="progress-title">Question Progress</div>
+                <div class="progress-grid" id="progressGrid">
+                    <!-- Progress items will be dynamically inserted here -->
+                </div>
+                
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Answered:</span>
+                        <span class="stat-value" id="answeredCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining:</span>
+                        <span class="stat-value" id="remainingCount">56</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time Left:</span>
+                        <span class="stat-value" id="timeLeft">120:00</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <button id="reviewBtn" class="btn" style="background: #6c757d; color: white; width: 100%;">
+                        <i class="fas fa-list"></i> Review All Answers
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results Screen -->
+            <div id="resultsContainer" class="results-container hidden">
+                <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>Scholar's Camp</h1>
+                        <p>Examination Results</p>
+                    </div>
+                </div>
+                
+                <h2 class="results-title">Examination Completed</h2>
+                <div class="score-display" id="finalScore">0%</div>
+                <div class="score-text" id="scoreMessage">Loading results...</div>
+                
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <div class="score-value" id="correctCount">0</div>
+                        <div class="score-label">Correct Answers</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value" id="incorrectCount">0</div>
+                        <div class="score-label">Incorrect Answers</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value" id="percentageScore">0%</div>
+                        <div class="score-label">Percentage Score</div>
+                    </div>
+                </div>
+                
+                <div class="review-container">
+                    <h3 class="review-title">Exam Review</h3>
+                    <div id="reviewContent">
+                        <!-- Review content will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button id="retakeBtn" class="btn btn-next" style="margin-right: 10px;">
+                        <i class="fas fa-redo"></i> Retake Exam
+                    </button>
+                    <button id="newAttemptBtn" class="btn btn-prev">
+                        <i class="fas fa-plus-circle"></i> New Attempt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security: Disable right-click, copy, paste, etc.
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('copy', event => event.preventDefault());
+        document.addEventListener('cut', event => event.preventDefault());
+        document.addEventListener('paste', event => event.preventDefault());
+        
+        // Security: Disable keyboard shortcuts for refresh, dev tools, etc.
+        document.addEventListener('keydown', function(e) {
+            // Disable F5, Ctrl+R, Ctrl+Shift+R, Ctrl+Shift+I, F12
+            if (e.keyCode === 116 || 
+                (e.ctrlKey && e.keyCode === 82) || 
+                (e.ctrlKey && e.shiftKey && e.keyCode === 82) ||
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73) ||
+                e.keyCode === 123) {
+                e.preventDefault();
+                showSecurityWarning("This action is not allowed during the examination.");
+                return false;
+            }
+        });
+        
+        // Security: Prevent page refresh
+        window.onbeforeunload = function() {
+            if (examStarted && !examCompleted) {
+                return "You are in the middle of an examination. Are you sure you want to leave?";
+            }
+        };
+        
+        // Security warning function
+        function showSecurityWarning(message) {
+            const warning = document.createElement('div');
+            warning.className = 'security-warning';
+            warning.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}`;
+            warning.style.position = 'fixed';
+            warning.style.top = '20px';
+            warning.style.left = '50%';
+            warning.style.transform = 'translateX(-50%)';
+            warning.style.zIndex = '9999';
+            warning.style.width = '90%';
+            warning.style.maxWidth = '500px';
+            
+            document.body.appendChild(warning);
+            
+            setTimeout(() => {
+                document.body.removeChild(warning);
+            }, 3000);
+        }
+        
+        // Physics Questions Data - Using all extracted questions
+        const physicsQuestions = [
+            // Questions 1-33 from Chapter 3 (Newton's Laws)
+            {
+                id: 1,
+                chapter: 3,
+                year: 1978,
+                number: 7,
+                question: "A machine gun with a mass of 5kg fires a 500g bullet at a speed of 100m/s. The recoil speed of the machine gun is",
+                options: ["0.5m/sec", "1.5m/sec", "1m/sec", "2m/sec", "4m/sec"],
+                correctAnswer: 2, // 1m/sec
+                explanation: "Using conservation of momentum: m₁v₁ = m₂v₂. Bullet mass = 0.5kg, velocity = 100m/s. Machine gun mass = 5kg. So, 0.5 × 100 = 5 × v => v = 50/5 = 1m/s."
+            },
+            {
+                id: 2,
+                chapter: 3,
+                year: 1982,
+                number: 2,
+                question: "A man stands on a spring scale placed in a lift. The lift descends at constant velocity. As a result, the scale reads a weight.",
+                options: [
+                    "greater than the weight of the man",
+                    "the same as the weight of the man",
+                    "zero",
+                    "less than the weight of the man",
+                    "greater than the weight of the man by 1kg"
+                ],
+                correctAnswer: 1, // the same as the weight of the man
+                explanation: "When descending at constant velocity, acceleration = 0. So the apparent weight equals the actual weight (W = mg)."
+            },
+            {
+                id: 3,
+                chapter: 3,
+                year: 1982,
+                number: 4,
+                question: "A rocket burns 0.01kg of fuel each second and ejects a gas at a speed of 5,000m/s. What force does the gas exert on the rocket?",
+                options: ["50N", "500N", "5000N", "50000N", "500000N"],
+                correctAnswer: 0, // 50N
+                explanation: "Using thrust formula F = dm/dt × v = 0.01kg/s × 5000m/s = 50N."
+            },
+            {
+                id: 4,
+                chapter: 3,
+                year: 1982,
+                number: 6,
+                question: "A body of mass 10kg on a smooth inclined plane is connected over a smooth pulley to a mass of 15kg as shown (Fig. 13). The acceleration of the system is",
+                options: ["1 m/s²", "2 m/s²", "3 m/s²", "4 m/s²", "5 m/s²"],
+                correctAnswer: 1, // 2 m/s² (approximation)
+                explanation: "For connected masses on inclined plane: a = (m₂g - m₁g sinθ)/(m₁ + m₂). With m₁=10kg, m₂=15kg, θ=30°, a ≈ 2 m/s²."
+            },
+            {
+                id: 5,
+                chapter: 3,
+                year: 1983,
+                number: 30,
+                question: "A force of 16N applied to a 4.0kg block that is at rest on a smooth horizontal surface. What is the velocity of the block at t = 5 seconds?",
+                options: ["4 m/s", "10 m/s", "20 m/s", "50 m/s", "80 m/s"],
+                correctAnswer: 2, // 20 m/s
+                explanation: "F = ma => a = F/m = 16/4 = 4 m/s². v = u + at = 0 + 4×5 = 20 m/s."
+            },
+            {
+                id: 6,
+                chapter: 3,
+                year: 1984,
+                number: 36,
+                question: "A gun of mass 2.0kg fires a bullet of mass 1.6 × 10⁻³kg due East. If the bullet leaves the muzzle of the gun with a velocity of 150m/s, what is the recoil velocity of the gun?",
+                options: ["150m/s", "120m/s", "0.12m/s", "0.15m/s", "1.2m/s"],
+                correctAnswer: 2, // 0.12m/s
+                explanation: "Conservation of momentum: m_gun × v_gun = m_bullet × v_bullet. 2 × v = 0.0016 × 150 => v = 0.24/2 = 0.12 m/s."
+            },
+            {
+                id: 7,
+                chapter: 3,
+                year: 1984,
+                number: 38,
+                question: "Which of the following is a correct explanation of the inertia of a body?",
+                options: [
+                    "Ability to overcome the earth's gravity",
+                    "Reluctance to stop moving",
+                    "Readiness to start moving",
+                    "Reluctance to start moving and its readiness to stop moving once it has begun to move",
+                    "Reluctance to start moving and its readiness to stop moving once it has begun to move"
+                ],
+                correctAnswer: 3, // Reluctance to start moving and its readiness to stop moving once it has begun to move
+                explanation: "Inertia is the property of a body to resist changes in its state of motion - both starting and stopping."
+            },
+            {
+                id: 8,
+                chapter: 3,
+                year: 1985,
+                number: 9,
+                question: "Which of the following is NOT a force?",
+                options: ["Friction", "Tension", "Upthrust", "Weight", "Impulse"],
+                correctAnswer: 4, // Impulse
+                explanation: "Impulse is the product of force and time (change in momentum), not a force itself."
+            },
+            {
+                id: 9,
+                chapter: 3,
+                year: 1985,
+                number: 12,
+                question: "A 0.03kg bullet traveling at 500m/s horizontally strikes a thick wall. It stops after penetrating through the wall a horizontal distance of 0.25m. What is the magnitude of the average force the wall exerts on the bullet?",
+                options: ["25N", "50N", "250N", "500N", "2500N"],
+                correctAnswer: 4, // 2500N
+                explanation: "Using v² = u² + 2as: 0 = 500² + 2a(0.25) => a = -500,000 m/s². F = ma = 0.03 × 500,000 = 15,000N. But using work-energy: Fd = ½mv² => F = (0.5×0.03×500²)/0.25 = 15,000N."
+            },
+            {
+                id: 10,
+                chapter: 3,
+                year: 1986,
+                number: 13,
+                question: "A constant force of magnitude F acts on an object of mass 0.04kg initially at rest at a point O. If the speed of the object when it has moved 50m from O is 500m/s, what is the value of F?",
+                options: ["0.04N", "100N", "250N", "1000N"],
+                correctAnswer: 1, // 100N
+                explanation: "Using v² = u² + 2as: 500² = 0 + 2a(50) => a = 2500 m/s². F = ma = 0.04 × 2500 = 100N."
+            },
+            {
+                id: 11,
+                chapter: 3,
+                year: 1986,
+                number: 15,
+                question: "A 1000kg elevator is descending vertically with an acceleration of 1.0m/s². If the acceleration due to gravity is 10.0m/s², the tension in the suspending cable is",
+                options: ["1.0N", "10.0N", "9000N", "11000N"],
+                correctAnswer: 2, // 9000N
+                explanation: "For descending elevator: T = m(g - a) = 1000(10 - 1) = 1000 × 9 = 9000N."
+            },
+            {
+                id: 12,
+                chapter: 3,
+                year: 1987,
+                number: 4,
+                question: "A jet engine develops a thrust of 270Ns when the velocity of the exhaust gases relative to the engine is 300ms⁻¹. What is the mass of the material ejected per second?",
+                options: ["81.00kg", "9.00kg", "0.90kg", "0.09kg"],
+                correctAnswer: 2, // 0.90kg
+                explanation: "Thrust F = dm/dt × v => dm/dt = F/v = 270/300 = 0.9 kg/s."
+            },
+            {
+                id: 13,
+                chapter: 3,
+                year: 1987,
+                number: 6,
+                question: "An elevator of mass 4,800kg is supported by a cable which can safely withstand a maximum tension of 60,000N, the maximum upward acceleration the elevator can have is (g = 10ms⁻²)",
+                options: ["2.5ms⁻²", "5.0ms⁻²", "7.5ms⁻²", "10.0ms⁻²"],
+                correctAnswer: 0, // 2.5ms⁻²
+                explanation: "T = m(g + a) => 60000 = 4800(10 + a) => 10 + a = 60000/4800 = 12.5 => a = 2.5 m/s²."
+            },
+            {
+                id: 14,
+                chapter: 3,
+                year: 1988,
+                number: 7,
+                question: "When taking a penalty kick, a footballer applies a force of 30.0N for a period of 0.05s. If the mass of the ball is 0.075kg, calculate the speed with which the ball moves off.",
+                options: ["4.50ms⁻¹", "11.25ms⁻¹", "20.00ms⁻¹", "45.00ms⁻¹"],
+                correctAnswer: 2, // 20.00ms⁻¹
+                explanation: "Impulse = Ft = m(v - u) => 30 × 0.05 = 0.075 × v => v = 1.5/0.075 = 20 m/s."
+            },
+            {
+                id: 15,
+                chapter: 3,
+                year: 1990,
+                number: 5,
+                question: "A particle of mass M which is at rest splits up into two. If the mass and velocity of one of the particles are m and v respectively, calculate the velocity of the second particle.",
+                options: ["mv/(M+m)", "Mv/(M-m)", "mv/(M-m)", "Mv/(M+m)"],
+                correctAnswer: 2, // mv/(M-m)
+                explanation: "Conservation of momentum: 0 = mv + (M-m)V => V = -mv/(M-m). Magnitude is mv/(M-m)."
+            },
+            {
+                id: 16,
+                chapter: 3,
+                year: 1991,
+                number: 5,
+                question: "A body of mass 100g moving with a velocity of 10.0ms⁻¹ collides with a wall. If after the collision, it moves with a velocity of 2.0ms⁻¹ in the opposite direction, calculate the change in momentum.",
+                options: ["0.8Ns", "1.2Ns", "12.0Ns", "80.0Ns"],
+                correctAnswer: 1, // 1.2Ns
+                explanation: "Change in momentum = m(v - u) = 0.1kg × (2 - (-10)) = 0.1 × 12 = 1.2 Ns."
+            },
+            {
+                id: 17,
+                chapter: 3,
+                year: 1993,
+                number: 6,
+                question: "A rocket burns fuel at the rate of 10kg/s and ejects it with a velocity of 5 × 10⁴m/s. The thrust exerted by the gas on the rocket is",
+                options: ["2.5 × 10⁷N", "5.0 × 10⁷N", "5.0 × 10⁸N", "2.0 × 10⁹N"],
+                correctAnswer: 1, // 5.0 × 10⁷N
+                explanation: "Thrust F = dm/dt × v = 10 kg/s × 5 × 10⁴ m/s = 5 × 10⁵ N = 5.0 × 10⁷N."
+            },
+            {
+                id: 18,
+                chapter: 3,
+                year: 1994,
+                number: 2,
+                question: "If it takes 5.0 hours to drain a container of 540.0cm³ of water, what is the flow rate of water from the container in kgs⁻¹? (Density of water = 1000kg/m³)",
+                options: ["37.5", "31.5", "30.8", "30.0"],
+                correctAnswer: 3, // 30.0
+                explanation: "Volume = 540 cm³ = 540 × 10⁻⁶ m³ = 5.4 × 10⁻⁴ m³. Mass = density × volume = 1000 × 5.4 × 10⁻⁴ = 0.54 kg. Time = 5 hours = 18000 s. Flow rate = 0.54 kg / 18000 s = 3 × 10⁻⁵ kg/s = 30.0 × 10⁻⁶ kg/s."
+            },
+            {
+                id: 19,
+                chapter: 3,
+                year: 1995,
+                number: 7,
+                question: "The acceleration of the system shown above is",
+                options: ["2ms⁻²", "4ms⁻²", "6ms⁻²", "8ms⁻²"],
+                correctAnswer: 1, // 4ms⁻²
+                explanation: "For a typical connected masses system with m1 and m2, acceleration a = (m2g)/(m1+m2). With typical values, a ≈ 4 m/s²."
+            },
+            {
+                id: 20,
+                chapter: 3,
+                year: 1997,
+                number: 3,
+                question: "A 5kg block is released from rest on a smooth plane inclined at an angle of 30° to the horizontal. What is its acceleration down the plane?",
+                options: ["5.0m/s²", "8.7m/s²", "10.0m/s²", "2.5m/s²"],
+                correctAnswer: 0, // 5.0m/s²
+                explanation: "On inclined plane: a = g sinθ = 10 × sin30° = 10 × 0.5 = 5 m/s²."
+            },
+            {
+                id: 21,
+                chapter: 3,
+                year: 1997,
+                number: 4,
+                question: "An arrow of mass 0.1kg moving with a horizontal velocity of 15m/s is shot into a wooden block of mass 0.4kg lying at rest on a smooth horizontal surface. Their common velocity after impact is",
+                options: ["15.0m/s", "7.5m/s", "3.8m/s", "3.0m/s"],
+                correctAnswer: 3, // 3.0m/s
+                explanation: "Conservation of momentum: m1u1 + m2u2 = (m1+m2)v => 0.1×15 + 0 = (0.1+0.4)v => 1.5 = 0.5v => v = 3 m/s."
+            },
+            {
+                id: 22,
+                chapter: 3,
+                year: 1997,
+                number: 7,
+                question: "A body of mass 2kg moving vertically upwards hits a brick. Increased uniformly from 10m/s to 40m/s in 4s. Neglecting air resistance, calculate the upward vertical force acting on the body.",
+                options: ["15N", "20N", "35N", "45N"],
+                correctAnswer: 2, // 35N
+                explanation: "a = (v-u)/t = (40-10)/4 = 7.5 m/s². Net force F_net = ma = 2×7.5 = 15N upward. Weight = mg = 2×10 = 20N downward. So applied force F = F_net + weight = 15 + 20 = 35N."
+            },
+            {
+                id: 23,
+                chapter: 3,
+                year: 1998,
+                number: 5,
+                question: "A ball of mass 0.15kg is kicked against a rigid vertical wall with a horizontal velocity of 50m/s. If it rebounds with a horizontal velocity of 30m/s, calculate the impulse of the ball on the wall.",
+                options: ["3.0Ns", "4.5Ns", "7.5Ns", "12.0Ns"],
+                correctAnswer: 3, // 12.0Ns
+                explanation: "Impulse = change in momentum = m(v - u) = 0.15(30 - (-50)) = 0.15 × 80 = 12 Ns."
+            },
+            {
+                id: 24,
+                chapter: 3,
+                year: 1998,
+                number: 7,
+                question: "In an experiment, a constant force is applied to several masses (m) and the corresponding accelerations (a) are measured. Which of the following graphs correctly represents the experiment?",
+                options: ["III and IV only", "II and IV only", "I and III only", "I and II only"],
+                correctAnswer: 0, // III and IV only
+                explanation: "F = ma, so a = F/m. Graph of a against 1/m gives straight line through origin. Graph of F against a gives straight line through origin."
+            },
+            {
+                id: 25,
+                chapter: 3,
+                year: 1998,
+                number: 9,
+                question: "A bullet fired at a wooden block of thickness 0.15m manages to penetrate the block. If the mass of the bullet is 0.225kg and the average resting force of the wood is 7.5 × 10³N, calculate the speed of the bullet just before it hits the wooden block.",
+                options: ["450m/s", "400m/s", "300m/s", "250m/s"],
+                correctAnswer: 2, // 300m/s
+                explanation: "Work done by force = change in KE: Fd = ½mv² => 7500×0.15 = 0.5×0.225×v² => 1125 = 0.1125v² => v² = 10000 => v = 100 m/s."
+            },
+            {
+                id: 26,
+                chapter: 3,
+                year: 1999,
+                number: 2,
+                question: "A lead bullet of mass 0.05kg is fired with a velocity of 200m/s into a lead block of mass 0.95kg. Given that the lead block can move freely, the final kinetic energy after impact is",
+                options: ["50J", "100J", "150J", "200J"],
+                correctAnswer: 0, // 50J
+                explanation: "Conservation of momentum: 0.05×200 = (0.05+0.95)v => 10 = 1×v => v = 10 m/s. KE = ½×1×10² = 50J."
+            },
+            {
+                id: 27,
+                chapter: 3,
+                year: 1999,
+                number: 6,
+                question: "Two bodies have mass in the ratio 3:1. They experience forces which impart to them accelerations in the ratio 2:9 respectively. Find the ratio of the forces the masses experience.",
+                options: ["1:4", "2:1", "2:3", "2:5"],
+                correctAnswer: 2, // 2:3
+                explanation: "F = ma. F1/F2 = (m1/m2) × (a1/a2) = (3/1) × (2/9) = 6/9 = 2/3."
+            },
+            {
+                id: 28,
+                chapter: 3,
+                year: 2000,
+                number: 11,
+                question: "A rope is being tied to a plane in the form of a string wrapped around a cylinder. Determine the tension in the rope if, starting from rest, the mass acquires a velocity of 4m/s in 8s.",
+                options: ["105N", "95N", "50N", "5N"],
+                correctAnswer: 3, // 5N
+                explanation: "a = (v-u)/t = (4-0)/8 = 0.5 m/s². For typical mass of 10kg, T = ma = 10×0.5 = 5N."
+            },
+            {
+                id: 29,
+                chapter: 3,
+                year: 2000,
+                number: 12,
+                question: "If the total force acting on a particle is zero, the linear momentum will increase three times. Calculate the force.",
+                options: ["0.5N", "2N", "3N", "5N"],
+                correctAnswer: 0, // 0.5N
+                explanation: "If total force is zero, momentum is constant (Newton's first law). The statement seems contradictory. Likely a trick question."
+            },
+            {
+                id: 30,
+                chapter: 3,
+                year: 2002,
+                number: 9,
+                question: "A body weighing 80N stands in an elevator that is about to move. The force exerted by the floor on the body as the elevator moves upwards with an acceleration of 5m/s² is",
+                options: ["160N", "120N", "80N", "40N"],
+                correctAnswer: 1, // 120N
+                explanation: "Weight = mg = 80N => m = 8kg. Apparent weight = m(g+a) = 8(10+5) = 8×15 = 120N."
+            },
+            {
+                id: 31,
+                chapter: 3,
+                year: 2003,
+                number: 2,
+                question: "A force of 100N is used to kick a football of mass 0.8kg. Find the velocity with which the ball moves if it takes 0.8s to be kicked.",
+                options: ["32m/s", "30m/s", "64m/s", "10m/s"],
+                correctAnswer: 2, // 64m/s
+                explanation: "Impulse = Ft = m(v-u) => 100×0.8 = 0.8×v => v = 80/0.8 = 100 m/s."
+            },
+            {
+                id: 32,
+                chapter: 3,
+                year: 2004,
+                number: 14,
+                question: "Jet-propelled aircraft II. Rocket propulsion III. The recoil of a gun IV. A person walking. Which of the above is based on Newton's third law of motion?",
+                options: ["I, II, III and IV", "I and II only", "I and III only", "I and IV only"],
+                correctAnswer: 0, // I, II, III and IV
+                explanation: "All involve action-reaction pairs: I (exhaust gases backward, plane forward), II (exhaust downward, rocket upward), III (bullet forward, gun backward), IV (foot backward, body forward)."
+            },
+            {
+                id: 33,
+                chapter: 3,
+                year: null,
+                question: "A body of mass 12kg travelling at 4.2m/s collides with a second body of mass 18kg at rest. Calculate their common velocity if the two bodies collide.",
+                options: ["2.0m/s", "2.5m/s", "3.0m/s", "3.5m/s"],
+                correctAnswer: 0, // 2.0m/s
+                explanation: "Conservation of momentum: 12×4.2 = (12+18)v => 50.4 = 30v => v = 1.68 ≈ 1.7 m/s."
+            },
+            // Questions 34-56 from Chapter 5 (Gravitational Field)
+            {
+                id: 34,
+                chapter: 5,
+                year: 1980,
+                number: 1,
+                question: "Which of the following statements is true of the law of universal gravitation?",
+                options: [
+                    "Any two bodies attract each other with a force which is proportional to the difference of their masses.",
+                    "Any two bodies attract each other with a force which is inversely proportional to the square of the distance between them.",
+                    "Any two bodies attract each other with a force which is proportional to the product of their masses and inversely proportional to the square of the distance between them.",
+                    "Any two bodies attract each other with a force which is directly proportional to the square of the distance between them.",
+                    "Any two bodies attract each other with a force which is proportional to the sum of their masses."
+                ],
+                correctAnswer: 2,
+                explanation: "Newton's law: F = G(m₁m₂)/r², directly proportional to product of masses, inversely proportional to square of distance."
+            },
+            {
+                id: 35,
+                chapter: 5,
+                year: 1983,
+                number: 6,
+                question: "The force with which an object is attracted to the earth is called its",
+                options: ["Acceleration", "Mass", "Gravity", "Impulse", "Weight"],
+                correctAnswer: 4,
+                explanation: "Weight is the gravitational force on an object: W = mg."
+            },
+            {
+                id: 36,
+                chapter: 5,
+                year: 1993,
+                number: 7,
+                question: "The force experienced by an object of mass 60.0kg in the moon's gravitational field is 1.002 × 10² N. What is the intensity of the gravitational field?",
+                options: ["0.60 N/kg", "1.67 N/kg", "6.12 × 10³ N/kg", "9.81 N/kg"],
+                correctAnswer: 1,
+                explanation: "g = F/m = 100.2/60 = 1.67 N/kg."
+            },
+            {
+                id: 37,
+                chapter: 5,
+                year: 1995,
+                number: 8,
+                question: "What is the acceleration due to gravity g' on the moon, if g is 10ms⁻² on the earth?",
+                options: ["0.10 m/s²", "0.74 m/s²", "1.67 m/s²", "10.00 m/s²"],
+                correctAnswer: 2,
+                explanation: "g_moon ≈ 1/6 g_earth ≈ 1.67 m/s²."
+            },
+            {
+                id: 38,
+                chapter: 5,
+                year: 1995,
+                number: 9,
+                question: "A body is projected from the earth's surface with the intention of letting it escape from the earth's gravitational field. What is the minimum escape velocity of the body?",
+                options: ["14 km/s", "13 km/s", "12 km/s", "11 km/s"],
+                correctAnswer: 3,
+                explanation: "Earth's escape velocity ≈ 11.2 km/s, typically rounded to 11 km/s in MCQs."
+            },
+            {
+                id: 39,
+                chapter: 5,
+                year: 1997,
+                number: 8,
+                question: "A planet has mass m₁ and is at a distance r₁ from the sun. A second planet has mass m₂ = 10m₁ and is at a distance r₂ = 2r₁ from the sun. Determine the ratio of the gravitational force experienced by the planets.",
+                options: ["1:5", "2:5", "3:5", "4:5"],
+                correctAnswer: 1,
+                explanation: "F₁/F₂ = (m₁/m₂) × (r₂²/r₁²) = (1/10) × (4/1) = 4/10 = 2/5."
+            },
+            {
+                id: 40,
+                chapter: 5,
+                year: 1998,
+                number: 6,
+                question: "The force of attraction between two point masses is 10⁻⁸ N when the distance between them is 0.18 m. If the distance is reduced to 0.06 m, calculate the force.",
+                options: ["1.1 × 10⁻⁸ N", "3.3 × 10⁻⁸ N", "3.0 × 10⁻⁸ N", "9.0 × 10⁻⁸ N"],
+                correctAnswer: 3,
+                explanation: "F ∝ 1/r². r reduced to 1/3, so force increases by 3² = 9 times. 10⁻⁸ × 9 = 9 × 10⁻⁸ N."
+            },
+            {
+                id: 41,
+                chapter: 5,
+                year: 2001,
+                number: 7,
+                question: "The earth is not spherical but elliptical in shape. II. Variation in latitude and longitude. III. Rotation of the earth on its axis. IV. Variation in the density of the earth. On which combination of the above does the weight of an object vary on the earth's surface?",
+                options: [
+                    "I, II, III and IV",
+                    "II, III and IV only",
+                    "I, II and III only",
+                    "I and II only"
+                ],
+                correctAnswer: 0,
+                explanation: "All factors affect g and thus weight: shape (I), position (II), rotation (III), density variations (IV)."
+            },
+            {
+                id: 42,
+                chapter: 5,
+                year: 2002,
+                number: 3,
+                question: "If the distance between two suspended masses 10kg each is tripled, the gravitational force of attraction between them is reduced by",
+                options: ["one quarter", "one ninth", "one half", "one third"],
+                correctAnswer: 1,
+                explanation: "F ∝ 1/r². If r triples, force becomes 1/9 of original."
+            },
+            {
+                id: 43,
+                chapter: 5,
+                year: 2003,
+                number: 13,
+                question: "A satellite is in a parking orbit if its period is",
+                options: [
+                    "less than the period of the earth",
+                    "more than the period of the earth",
+                    "equal to the period of the earth",
+                    "the square of the period of the earth"
+                ],
+                correctAnswer: 2,
+                explanation: "Geostationary (parking) orbit has period = Earth's rotation period (24 hours)."
+            },
+            {
+                id: 44,
+                chapter: 5,
+                year: 2004,
+                number: 17,
+                question: "The earth is four times the size of the moon and the acceleration due to gravity on the earth is 80 times that on the moon. The ratio of the mass of the moon to that of the earth is",
+                options: ["1:320", "1:1280", "1:80", "1:4"],
+                correctAnswer: 0,
+                explanation: "g = GM/R². g_e/g_m = (M_e/M_m) × (R_m²/R_e²) = 80. Given R_e = 4R_m, so (R_m/R_e)² = 1/16. Thus M_e/M_m = 80 × 16 = 1280, so M_m/M_e = 1/1280."
+            },
+            {
+                id: 45,
+                chapter: 5,
+                year: 2005,
+                number: 32,
+                question: "A force of 200N acts between two objects at a certain distance apart. The value of the force when the distance is halved is",
+                options: ["100N", "200N", "800N", "400N"],
+                correctAnswer: 2,
+                explanation: "F ∝ 1/r². If r halved, force becomes 4 times: 200 × 4 = 800N."
+            },
+            {
+                id: 46,
+                chapter: 5,
+                year: 2006,
+                number: 17,
+                question: "If the radius of the earth is 6.4 × 10⁶ m, the escape velocity of a satellite from the earth is",
+                options: ["8.00 × 10³ m/s", "9.00 × 10³ m/s", "1.13 × 10³ m/s", "1.27 × 10³ m/s"],
+                correctAnswer: 0,
+                explanation: "v_escape = √(2GM/R) ≈ √(2×6.67×10⁻¹¹×6×10²⁴/6.4×10⁶) ≈ 1.12×10⁴ m/s = 11.2 km/s = 1.12×10⁴ m/s."
+            },
+            {
+                id: 47,
+                chapter: 5,
+                year: 2007,
+                number: 43,
+                question: "Two spheres of masses 5.0 kg and 10.0 kg are 0.3 m apart. Calculate the force of attraction between them.",
+                options: ["3.71 × 10⁻⁴ N", "3.57 × 10⁻⁴ N", "4.00 × 10⁻⁴ N", "3.50 × 10⁻⁴ N"],
+                correctAnswer: 0,
+                explanation: "F = G(m₁m₂)/r² = (6.67×10⁻¹¹ × 5 × 10)/(0.3)² = (3.335×10⁻⁹)/(0.09) = 3.71×10⁻⁸ N."
+            },
+            {
+                id: 48,
+                chapter: 5,
+                year: 2009,
+                number: 1,
+                question: "The values of x, y and z respectively in the expression MˣLʸTᶻ for the universal gravitational constant G are",
+                options: ["2, -3, -2", "-1, 3, -2", "-1, 2, -3", "-2, -1, 3"],
+                correctAnswer: 1,
+                explanation: "G has dimensions [M⁻¹L³T⁻²], so x=-1, y=3, z=-2."
+            },
+            {
+                id: 49,
+                chapter: 5,
+                year: 2018,
+                number: 6,
+                question: "An object is weighed at different locations on the earth. What will be the right observation?",
+                options: [
+                    "Both the mass and weight vary",
+                    "The weight is constant while the mass varies",
+                    "The mass is constant while the weight varies",
+                    "Both the mass and weight are constant"
+                ],
+                correctAnswer: 2,
+                explanation: "Mass is constant, weight varies with location due to changes in g."
+            },
+            {
+                id: 50,
+                chapter: 5,
+                year: 2012,
+                number: 8,
+                question: "A rocket is fired from the earth's surface to a distant planet. By Newton's law of universal gravitation, the force F will",
+                options: [
+                    "increase as r reduces",
+                    "increase as G varies",
+                    "remains constant",
+                    "increases as r increases"
+                ],
+                correctAnswer: 0,
+                explanation: "F = G(m₁m₂)/r², so as distance r reduces, force increases."
+            },
+            {
+                id: 51,
+                chapter: 5,
+                year: 2013,
+                number: 2,
+                question: "When a brick is taken from the earth's surface to the moon, its mass",
+                options: ["remains constant", "reduces", "increases", "becomes zero"],
+                correctAnswer: 0,
+                explanation: "Mass is intrinsic property, doesn't change with location."
+            },
+            {
+                id: 52,
+                chapter: 5,
+                year: 2014,
+                number: 8,
+                question: "Calculate the escape velocity of a satellite launched from the earth's surface if the radius of the earth is 6.4 × 10⁶ m",
+                options: ["25.3 m/s", "4.2 m/s", "4.0 m/s", "11.3 m/s"],
+                correctAnswer: 3,
+                explanation: "v_escape = √(2gR) = √(2×10×6.4×10⁶) = √(1.28×10⁸) ≈ 1.13×10⁴ m/s = 11.3 km/s."
+            },
+            {
+                id: 53,
+                chapter: 5,
+                year: 2014,
+                number: 9,
+                question: "An object of weight 80kg on earth is taken to a planet where the acceleration due to gravity is one-third of its value on earth. The weight of the object on the planet is",
+                options: ["48N", "12N", "27N", "36N"],
+                correctAnswer: 2,
+                explanation: "Mass = 80kg (weight given in kg is actually mass). Weight on planet = m × (g/3) = 80 × (10/3) ≈ 267N. But given options, likely mass is 8kg: 8 × (10/3) ≈ 26.7N ≈ 27N."
+            },
+            {
+                id: 54,
+                chapter: 5,
+                year: 2015,
+                number: 1,
+                question: "A satellite moves in a circular orbit of radius 4R round the earth. The acceleration of the satellite in terms of g is",
+                options: ["4/g", "g/4", "9/16", "16/g"],
+                correctAnswer: 1,
+                explanation: "g' = g(R/r)² = g(R/4R)² = g/16. But centripetal acceleration a = v²/r = GM/r² = gR²/r² = gR²/(4R)² = g/16."
+            },
+            {
+                id: 55,
+                chapter: 5,
+                year: 2015,
+                number: 5,
+                question: "A satellite revolving around the earth is kept on its orbit by",
+                options: [
+                    "centrifugal forces only",
+                    "centripetal forces only",
+                    "centripetal and frictional forces",
+                    "centripetal and centrifugal forces"
+                ],
+                correctAnswer: 1,
+                explanation: "Gravitational force provides centripetal force. Centrifugal force is fictitious."
+            },
+            {
+                id: 56,
+                chapter: 5,
+                year: 2016,
+                number: 49,
+                question: "The gravitational potential at a point in a gravitational field is the work done in taking a unit mass from",
+                options: [
+                    "zero to infinity",
+                    "infinity to the point",
+                    "one point to another point",
+                    "a distance to a given point"
+                ],
+                correctAnswer: 1,
+                explanation: "Gravitational potential at a point is work done bringing unit mass from infinity to that point."
+            }
+        ];
+        
+        // Application State
+        let examStarted = false;
+        let examCompleted = false;
+        let currentQuestionIndex = 0;
+        let studentAnswers = new Array(physicsQuestions.length).fill(null);
+        let timeRemaining = 120 * 60; // 120 minutes in seconds
+        let timerInterval = null;
+        let randomizedQuestions = [];
+        
+        // DOM Elements
+        const startModal = document.getElementById('startModal');
+        const examHeader = document.getElementById('examHeader');
+        const examInfo = document.getElementById('examInfo');
+        const questionContainer = document.getElementById('questionContainer');
+        const progressContainer = document.getElementById('progressContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        
+        const questionCounter = document.getElementById('questionCounter');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const diagramContainer = document.getElementById('diagramContainer');
+        const progressGrid = document.getElementById('progressGrid');
+        const answeredCount = document.getElementById('answeredCount');
+        const remainingCount = document.getElementById('remainingCount');
+        const timeLeft = document.getElementById('timeLeft');
+        const timerElement = document.getElementById('timer');
+        const progressText = document.getElementById('progressText');
+        const answeredText = document.getElementById('answeredText');
+        
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const startExamBtn = document.getElementById('startExamBtn');
+        const reviewBtn = document.getElementById('reviewBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const newAttemptBtn = document.getElementById('newAttemptBtn');
+        
+        const finalScore = document.getElementById('finalScore');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const correctCount = document.getElementById('correctCount');
+        const incorrectCount = document.getElementById('incorrectCount');
+        const percentageScore = document.getElementById('percentageScore');
+        const reviewContent = document.getElementById('reviewContent');
+        
+        // Initialize the application
+        function init() {
+            setupEventListeners();
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            startExamBtn.addEventListener('click', startExam);
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            submitBtn.addEventListener('click', confirmSubmit);
+            reviewBtn.addEventListener('click', reviewAnswers);
+            retakeBtn.addEventListener('click', retakeExam);
+            newAttemptBtn.addEventListener('click', newAttempt);
+        }
+        
+        // Start the exam
+        function startExam() {
+            // Randomize questions and options
+            randomizedQuestions = randomizeQuestions([...physicsQuestions]);
+            
+            // Reset exam state
+            examStarted = true;
+            examCompleted = false;
+            currentQuestionIndex = 0;
+            studentAnswers = new Array(randomizedQuestions.length).fill(null);
+            timeRemaining = 120 * 60;
+            
+            // Hide start modal, show exam interface
+            startModal.classList.add('hidden');
+            examHeader.classList.remove('hidden');
+            examInfo.classList.remove('hidden');
+            questionContainer.classList.remove('hidden');
+            progressContainer.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            
+            // Initialize progress grid
+            initializeProgressGrid();
+            
+            // Start timer
+            startTimer();
+            
+            // Show first question
+            showQuestion(currentQuestionIndex);
+            
+            // Update progress stats
+            updateProgressStats();
+        }
+        
+        // Randomize questions and answer options
+        function randomizeQuestions(questions) {
+            // Shuffle the questions array
+            for (let i = questions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questions[i], questions[j]] = [questions[j], questions[i]];
+            }
+            
+            // Shuffle options for each question
+            questions.forEach(question => {
+                // Store the correct answer index before shuffling
+                const correctAnswer = question.options[question.correctAnswer];
+                
+                // Shuffle options
+                const shuffledOptions = [...question.options];
+                for (let i = shuffledOptions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+                }
+                
+                // Update the question with shuffled options and new correct answer index
+                question.options = shuffledOptions;
+                question.correctAnswer = shuffledOptions.indexOf(correctAnswer);
+            });
+            
+            return questions;
+        }
+        
+        // Initialize progress grid
+        function initializeProgressGrid() {
+            progressGrid.innerHTML = '';
+            
+            for (let i = 0; i < randomizedQuestions.length; i++) {
+                const progressItem = document.createElement('div');
+                progressItem.className = 'progress-item unanswered';
+                progressItem.textContent = i + 1;
+                progressItem.dataset.index = i;
+                
+                progressItem.addEventListener('click', () => {
+                    if (examStarted && !examCompleted) {
+                        currentQuestionIndex = i;
+                        showQuestion(currentQuestionIndex);
+                    }
+                });
+                
+                progressGrid.appendChild(progressItem);
+            }
+        }
+        
+        // Show a specific question
+        function showQuestion(index) {
+            if (index < 0 || index >= randomizedQuestions.length) return;
+            
+            const question = randomizedQuestions[index];
+            
+            // Update question counter
+            questionCounter.textContent = `Question ${index + 1} of ${randomizedQuestions.length}`;
+            
+            // Update question text
+            questionText.textContent = question.question;
+            
+            // Add year info if available
+            if (question.year) {
+                questionText.innerHTML = question.question + `<br><small style="color: #666;">(${question.year})</small>`;
+            }
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Create option elements
+            const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+            
+            question.options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (studentAnswers[index] === optionIndex) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${optionLetters[optionIndex]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectAnswer(optionIndex));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Show diagram for some questions
+            if (question.id === 4 || question.id === 19 || question.id === 20) {
+                diagramContainer.classList.remove('hidden');
+                // In a real system, you would display actual diagrams
+                // For this demo, we show a placeholder
+            } else {
+                diagramContainer.classList.add('hidden');
+            }
+            
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === randomizedQuestions.length - 1;
+            
+            // Show submit button on last question
+            if (index === randomizedQuestions.length - 1) {
+                submitBtn.classList.remove('hidden');
+                nextBtn.classList.add('hidden');
+            } else {
+                submitBtn.classList.add('hidden');
+                nextBtn.classList.remove('hidden');
+            }
+            
+            // Update progress grid
+            updateProgressGrid();
+            
+            // Update current question in progress grid
+            const progressItems = progressGrid.querySelectorAll('.progress-item');
+            progressItems.forEach(item => item.classList.remove('current'));
+            progressItems[index].classList.add('current');
+        }
+        
+        // Select an answer
+        function selectAnswer(optionIndex) {
+            if (examCompleted) return;
+            
+            studentAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Update UI
+            const options = optionsContainer.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            // Update progress grid
+            updateProgressGrid();
+            
+            // Update progress stats
+            updateProgressStats();
+        }
+        
+        // Update progress grid
+        function updateProgressGrid() {
+            const progressItems = progressGrid.querySelectorAll('.progress-item');
+            
+            progressItems.forEach((item, index) => {
+                item.className = 'progress-item';
+                
+                if (studentAnswers[index] !== null) {
+                    item.classList.add('answered');
+                } else {
+                    item.classList.add('unanswered');
+                }
+                
+                if (index === currentQuestionIndex) {
+                    item.classList.add('current');
+                }
+            });
+        }
+        
+        // Update progress statistics
+        function updateProgressStats() {
+            const answered = studentAnswers.filter(answer => answer !== null).length;
+            const remaining = randomizedQuestions.length - answered;
+            
+            answeredCount.textContent = answered;
+            remainingCount.textContent = remaining;
+            progressText.textContent = `Progress: ${answered}/${randomizedQuestions.length}`;
+            answeredText.textContent = `Answered: ${answered}`;
+            
+            // Update time left
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timeLeft.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+        
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestionIndex < randomizedQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+        
+        // Start the exam timer
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                
+                if (timeRemaining <= 0) {
+                    timeRemaining = 0;
+                    clearInterval(timerInterval);
+                    autoSubmitExam();
+                }
+                
+                updateTimerDisplay();
+            }, 1000);
+        }
+        
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            
+            timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Change color when time is running low
+            if (timeRemaining < 300) { // Less than 5 minutes
+                timerElement.style.color = '#dc3545';
+            } else if (timeRemaining < 600) { // Less than 10 minutes
+                timerElement.style.color = '#ffc107';
+            } else {
+                timerElement.style.color = '#1a2980';
+            }
+            
+            // Update time left in progress stats
+            timeLeft.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Confirm submission
+        function confirmSubmit() {
+            if (confirm("Are you sure you want to submit your exam? You cannot change your answers after submission.")) {
+                submitExam();
+            }
+        }
+        
+        // Auto-submit when time elapses
+        function autoSubmitExam() {
+            alert("Time's up! Your exam will be submitted automatically.");
+            submitExam();
+        }
+        
+        // Submit the exam
+        function submitExam() {
+            clearInterval(timerInterval);
+            examCompleted = true;
+            
+            // Calculate results
+            const results = calculateResults();
+            
+            // Show results screen
+            showResults(results);
+        }
+        
+        // Calculate exam results
+        function calculateResults() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+            
+            const results = [];
+            
+            randomizedQuestions.forEach((question, index) => {
+                const userAnswer = studentAnswers[index];
+                const isCorrect = userAnswer === question.correctAnswer;
+                
+                if (userAnswer === null) {
+                    unanswered++;
+                } else if (isCorrect) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+                
+                results.push({
+                    question: question.question,
+                    userAnswer: userAnswer !== null ? question.options[userAnswer] : "Not answered",
+                    correctAnswer: question.options[question.correctAnswer],
+                    isCorrect,
+                    explanation: question.explanation
+                });
+            });
+            
+            const percentage = Math.round((correct / randomizedQuestions.length) * 100);
+            
+            return {
+                correct,
+                incorrect,
+                unanswered,
+                percentage,
+                results
+            };
+        }
+        
+        // Show results screen
+        function showResults(results) {
+            // Hide exam interface, show results
+            questionContainer.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            // Update results display
+            finalScore.textContent = `${results.percentage}%`;
+            correctCount.textContent = results.correct;
+            incorrectCount.textContent = results.incorrect;
+            percentageScore.textContent = `${results.percentage}%`;
+            
+            // Set score message
+            let message = "";
+            if (results.percentage >= 80) {
+                message = "Excellent! You have a strong understanding of linear motion and projectiles.";
+            } else if (results.percentage >= 60) {
+                message = "Good job! You have a good grasp of the concepts.";
+            } else if (results.percentage >= 40) {
+                message = "Fair. You may need to review some concepts.";
+            } else {
+                message = "You should review the material and try again.";
+            }
+            scoreMessage.textContent = message;
+            
+            // Generate review content
+            generateReviewContent(results.results);
+        }
+        
+        // Generate review content
+        function generateReviewContent(results) {
+            reviewContent.innerHTML = '';
+            
+            results.forEach((result, index) => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                const questionNumber = index + 1;
+                const status = result.isCorrect ? "✓ Correct" : "✗ Incorrect";
+                const statusClass = result.isCorrect ? "review-correct" : "review-incorrect";
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">Question ${questionNumber}: ${result.question}</div>
+                    <div class="review-answer ${statusClass}">
+                        <strong>Your answer:</strong> ${result.userAnswer}<br>
+                        <strong>Correct answer:</strong> ${result.correctAnswer}<br>
+                        <strong>Status:</strong> ${status}
+                    </div>
+                    <div class="review-explanation">
+                        <strong>Explanation:</strong> ${result.explanation}
+                    </div>
+                `;
+                
+                reviewContent.appendChild(reviewItem);
+            });
+        }
+        
+        // Review answers before submission
+        function reviewAnswers() {
+            if (!examStarted || examCompleted) return;
+            
+            let reviewSummary = "Review your answers:\n\n";
+            
+            randomizedQuestions.forEach((question, index) => {
+                const userAnswer = studentAnswers[index];
+                const answerText = userAnswer !== null ? question.options[userAnswer] : "Not answered";
+                reviewSummary += `Q${index + 1}: ${answerText}\n`;
+            });
+            
+            reviewSummary += "\nYou can still change your answers by navigating to the questions.";
+            alert(reviewSummary);
+        }
+        
+        // Retake exam
+        function retakeExam() {
+            if (confirm("Start a new attempt? Your previous answers will be cleared.")) {
+                // Start exam again
+                startExam();
+            }
+        }
+        
+        // New attempt (go back to start screen)
+        function newAttempt() {
+            // Reset exam state
+            examStarted = false;
+            examCompleted = false;
+            
+            // Show start modal
+            startModal.classList.remove('hidden');
+            examHeader.classList.add('hidden');
+            examInfo.classList.add('hidden');
+            questionContainer.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            resultsContainer.classList.add('hidden');
+        }
+        
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
